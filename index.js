@@ -14,9 +14,14 @@ const fs = require("fs/promises");
 async function readMembers(filePath) {
   // TODO: 實作此函式
   // 提示：用 fs/promises 的 readFile，記得加 'utf-8'，再用 JSON.parse 轉成物件
-  const fileTxt = await fs.readFile(filePath, "utf-8");
-  const members = JSON.parse(fileTxt);
-  return members;
+  try {
+    const fileTxt = await fs.readFile(filePath, "utf-8");
+    const members = JSON.parse(fileTxt);
+    return members;
+  } catch (err) {
+    console.error("讀取失敗", err.message);
+    return [];
+  }
 }
 
 // ========== 任務二：篩選 VIP 會員 ==========
